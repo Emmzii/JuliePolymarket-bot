@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polymarket Alert Bot - Automated High-Value Betting Opportunities</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #333;
+        line-height: 1.6;
+    }
+    
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    
+    /* Hero Section */
+    .hero {
+        text-align: center;
+        padding: 80px 20px;
+        color: white;
+    }
+    
+    .hero h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    .hero .subtitle {
+        font-size: 1.5rem;
+        margin-bottom: 40px;
+        opacity: 0.95;
+    }
+    
+    .hero .cta {
+        display: inline-block;
+        background: #10b981;
+        color: white;
+        padding: 18px 50px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-size: 1.2rem;
+        font-weight: 600;
+        transition: all 0.3s;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    
+    .hero .cta:hover {
+        background: #059669;
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    }
+    
+    /* Stats Section */
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin: -50px 0 60px 0;
+        padding: 0 20px;
+    }
+    
+    .stat-card {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    }
+    
+    .stat-card .number {
+        font-size: 3rem;
+        font-weight: 800;
+        color: #667eea;
+        margin-bottom: 10px;
+    }
+    
+    .stat-card .label {
+        color: #666;
+        font-size: 1.1rem;
+    }
+    
+    /* Features Section */
+    .features {
+        background: white;
+        padding: 80px 20px;
+    }
+    
+    .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 60px;
+        color: #1f2937;
+    }
+    
+    .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 40px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    
+    .feature {
+        padding: 30px;
+        border-radius: 15px;
+        background: linear-gradient(135deg, #f0f4ff 0%, #e5e7ff 100%);
+        transition: transform 0.3s;
+    }
+    
+    .feature:hover {
+        transform: translateY(-5px);
+    }
+    
+    .feature-icon {
+        font-size: 3rem;
+        margin-bottom: 20px;
+    }
+    
+    .feature h3 {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+        color: #1f2937;
+    }
+    
+    .feature p {
+        color: #4b5563;
+        line-height: 1.7;
+    }
+    
+    /* How It Works */
+    .how-it-works {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 80px 20px;
+        color: white;
+    }
+    
+    .steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 40px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    
+    .step {
+        text-align: center;
+        padding: 30px;
+    }
+    
+    .step-number {
+        width: 60px;
+        height: 60px;
+        background: white;
+        color: #667eea;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        font-weight: 800;
+        margin: 0 auto 20px;
+    }
+    
+    .step h3 {
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+    }
+    
+    /* Pricing */
+    .pricing {
+        background: white;
+        padding: 80px 20px;
+    }
+    
+    .pricing-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 40px;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+    
+    .pricing-card {
+        background: white;
+        border: 3px solid #e5e7eb;
+        border-radius: 20px;
+        padding: 40px;
+        text-align: center;
+        transition: all 0.3s;
+    }
+    
+    .pricing-card.featured {
+        border-color: #667eea;
+        box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+        transform: scale(1.05);
+    }
+    
+    .pricing-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    }
+    
+    .plan-name {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: #1f2937;
+    }
+    
+    .plan-price {
+        font-size: 3rem;
+        font-weight: 800;
+        color: #667eea;
+        margin-bottom: 10px;
+    }
+    
+    .plan-price span {
+        font-size: 1.2rem;
+        color: #666;
+    }
+    
+    .plan-features {
+        list-style: none;
+        margin: 30px 0;
+        text-align: left;
+    }
+    
+    .plan-features li {
+        padding: 12px 0;
+        border-bottom: 1px solid #e5e7eb;
+        color: #4b5563;
+    }
+    
+    .plan-features li:before {
+        content: "✓ ";
+        color: #10b981;
+        font-weight: bold;
+        margin-right: 10px;
+    }
+    
+    .plan-btn {
+        display: block;
+        width: 100%;
+        padding: 15px;
+        background: #667eea;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    
+    .plan-btn:hover {
+        background: #5568d3;
+        transform: translateY(-2px);
+    }
+    
+    /* Payment Modal */
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.8);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .modal.active {
+        display: flex;
+    }
+    
+    .modal-content {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        max-width: 500px;
+        width: 90%;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+    
+    .modal-close {
+        float: right;
+        font-size: 2rem;
+        cursor: pointer;
+        color: #999;
+    }
+    
+    .modal-close:hover {
+        color: #333;
+    }
+    
+    .crypto-options {
+        display: grid;
+        gap: 15px;
+        margin: 30px 0;
+    }
+    
+    .crypto-option {
+        padding: 20px;
+        border: 2px solid #e5e7eb;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .crypto-option:hover {
+        border-color: #667eea;
+        background: #f0f4ff;
+    }
+    
+    .crypto-icon {
+        font-size: 2rem;
+    }
+    
+    .wallet-address {
+        background: #f3f4f6;
+        padding: 15px;
+        border-radius: 10px;
+        word-break: break-all;
+        font-family: monospace;
+        margin: 20px 0;
+    }
+    
+    .copy-btn {
+        background: #10b981;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+    
+    .copy-btn:hover {
+        background: #059669;
+    }
+    
+    /* CTA Section */
+    .cta-section {
+        background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+        padding: 80px 20px;
+        text-align: center;
+        color: white;
+    }
+    
+    .cta-section h2 {
+        font-size: 2.5rem;
+        margin-bottom: 30px;
+    }
+    
+    .cta-section .cta {
+        display: inline-block;
+        background: #10b981;
+        color: white;
+        padding: 18px 50px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-size: 1.2rem;
+        font-weight: 600;
+        transition: all 0.3s;
+    }
+    
+    .cta-section .cta:hover {
+        background: #059669;
+        transform: scale(1.05);
+    }
+    
+    /* Footer */
+    footer {
+        background: #1f2937;
+        color: white;
+        text-align: center;
+        padding: 30px 20px;
+    }
+    
+    footer a {
+        color: #10b981;
+        text-decoration: none;
+    }
+    
+    @media (max-width: 768px) {
+        .hero h1 {
+            font-size: 2rem;
+        }
+        
+        .hero .subtitle {
+            font-size: 1.2rem;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+        }
+    }
+</style>
+```
+
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="container">
+            <h1>🤖 Polymarket Alert Bot</h1>
+            <p class="subtitle">Stop manually scanning. Get high-value betting opportunities delivered to your Telegram automatically.</p>
+            <a href="#pricing" class="cta">Get Started Now</a>
+        </div>
+    </div>
+
+```
+<!-- Stats -->
+<div class="container">
+    <div class="stats">
+        <div class="stat-card">
+            <div class="number">200+</div>
+            <div class="label">Markets Scanned</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">30min</div>
+            <div class="label">Scan Frequency</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">200%+</div>
+            <div class="label">Min ROI Target</div>
+        </div>
+    </div>
+</div>
+
+<!-- Features -->
+<section class="features">
+    <div class="container">
+        <h2 class="section-title">What Makes It Powerful</h2>
+        <div class="feature-grid">
+            <div class="feature">
+                <div class="feature-icon">🎯</div>
+                <h3>Smart Filtering</h3>
+                <p>Only opportunities with 5-40% odds (underdogs), $10k+ liquidity, and 200%+ potential returns make it through.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📊</div>
+                <h3>Quality Scoring</h3>
+                <p>Every opportunity is scored 0-100 based on liquidity, volume, and potential return. No guesswork.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">⚡</div>
+                <h3>Real-Time Alerts</h3>
+                <p>Scans 200+ markets every 30 minutes. Never miss a mispriced bet again.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">💰</div>
+                <h3>Profit Calculator</h3>
+                <p>See exact returns for any bet size. Know your potential profit before you click.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🔗</div>
+                <h3>Direct Links</h3>
+                <p>One tap from alert to betting. No searching, no delays.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">👥</div>
+                <h3>Group Access</h3>
+                <p>Add to your private Telegram groups. Share alpha with your community.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-it-works">
+    <div class="container">
+        <h2 class="section-title">How It Works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Choose Your Plan</h3>
+                <p>Select the plan that fits your needs and pay with crypto</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Add Bot to Group</h3>
+                <p>Add @polymarket_alerts_bot to your private Telegram group</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Get Group ID</h3>
+                <p>Send us your group chat ID for activation</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Receive Alerts</h3>
+                <p>Start getting high-value opportunities every 30 minutes</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing -->
+<section class="pricing" id="pricing">
+    <div class="container">
+        <h2 class="section-title">Simple Pricing</h2>
+        <div class="pricing-cards">
+            <div class="pricing-card">
+                <div class="plan-name">Starter</div>
+                <div class="plan-price">$20<span>/month</span></div>
+                <ul class="plan-features">
+                    <li>1 Telegram Group</li>
+                    <li>30-min scan frequency</li>
+                    <li>All quality filters</li>
+                    <li>Direct betting links</li>
+                    <li>Profit calculations</li>
+                </ul>
+                <button class="plan-btn" onclick="openPaymentModal('starter')">Get Started</button>
+            </div>
+            
+            <div class="pricing-card featured">
+                <div class="plan-name">Pro</div>
+                <div class="plan-price">$50<span>/month</span></div>
+                <ul class="plan-features">
+                    <li>3 Telegram Groups</li>
+                    <li>15-min scan frequency</li>
+                    <li>Custom filter settings</li>
+                    <li>Priority support</li>
+                    <li>Twitter alerts included</li>
+                    <li>Historical data access</li>
+                </ul>
+                <button class="plan-btn" onclick="openPaymentModal('pro')">Get Started</button>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 40px; color: #666;">
+            💎 First 10 users get 50% off for life! Use code: EARLY50
+        </p>
+    </div>
+</section>
+
+<!-- Payment Modal -->
+<div class="modal" id="paymentModal">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closePaymentModal()">&times;</span>
+        <h2 style="margin-bottom: 20px;">Pay with Crypto</h2>
+        <p style="color: #666; margin-bottom: 20px;">Select your preferred cryptocurrency:</p>
+        
+        <div class="crypto-options">
+            <div class="crypto-option" onclick="selectCrypto('BTC')">
+                <div class="crypto-icon">₿</div>
+                <div>
+                    <strong>Bitcoin (BTC)</strong>
+                    <div style="font-size: 0.9rem; color: #666;">Network: Bitcoin</div>
+                </div>
+            </div>
+            
+            <div class="crypto-option" onclick="selectCrypto('ETH')">
+                <div class="crypto-icon">Ξ</div>
+                <div>
+                    <strong>Ethereum (ETH)</strong>
+                    <div style="font-size: 0.9rem; color: #666;">Network: Ethereum</div>
+                </div>
+            </div>
+            
+            <div class="crypto-option" onclick="selectCrypto('USDT')">
+                <div class="crypto-icon">₮</div>
+                <div>
+                    <strong>USDT (Tether)</strong>
+                    <div style="font-size: 0.9rem; color: #666;">Network: ERC-20 or TRC-20</div>
+                </div>
+            </div>
+            
+            <div class="crypto-option" onclick="selectCrypto('SOL')">
+                <div class="crypto-icon">◎</div>
+                <div>
+                    <strong>Solana (SOL)</strong>
+                    <div style="font-size: 0.9rem; color: #666;">Network: Solana</div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="walletInfo" style="display: none; margin-top: 30px;">
+            <h3 style="margin-bottom: 15px;">Send <span id="cryptoType"></span></h3>
+            <p style="color: #666; margin-bottom: 10px;">Amount: <strong id="amount"></strong></p>
+            <div class="wallet-address" id="walletAddress"></div>
+            <button class="copy-btn" onclick="copyAddress()">Copy Address</button>
+            
+            <div style="margin-top: 30px; padding: 20px; background: #fef3c7; border-radius: 10px;">
+                <strong>⚠️ After payment:</strong>
+                <ol style="margin-top: 10px; padding-left: 20px;">
+                    <li>Send transaction hash to <a href="https://x.com/juliepolymarket">@juliepolymarket</a> on Twitter</li>
+                    <li>Include your Telegram group chat ID</li>
+                    <li>You'll be activated within 1 hour</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <h2>Ready to Stop Missing Opportunities?</h2>
+        <p style="font-size: 1.2rem; margin-bottom: 30px;">Join smart traders using automation to find value.</p>
+        <a href="#pricing" class="cta">Get Started Today</a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <p>Polymarket Alert Bot | Follow us <a href="https://x.com/juliepolymarket" target="_blank">@juliepolymarket</a></p>
+        <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.7;">Not financial advice. DYOR. Only bet what you can afford to lose.</p>
+    </div>
+</footer>
+
+<script>
+    let selectedPlan = '';
+    
+    // Crypto wallet addresses - REPLACE WITH YOUR ACTUAL WALLETS
+    const wallets = {
+        BTC: 'bc1qzc7cnrg76x4gmxkl02l9zc4cr89xpr7aphanpd',
+        ETH: '0xda3fE7F4826ADEDc682C8669fFC981CC5552aD82',
+        USDT_ERC20: '0xda3fE7F4826ADEDc682C8669fFC981CC5552aD82',
+        USDT_TRC20: 'TEmGcPmQ1KcsFoAZEtXWuKptmDPUxHNgZx',
+        SOL: '5yW9KeyfgY42EnpUwPaTjJJr7gXqRqQazszQ9VU9T7RZ'
+    };
+    
+    const prices = {
+        starter: 20,
+        pro: 50
+    };
+    
+    function openPaymentModal(plan) {
+        selectedPlan = plan;
+        document.getElementById('paymentModal').classList.add('active');
+    }
+    
+    function closePaymentModal() {
+        document.getElementById('paymentModal').classList.remove('active');
+        document.getElementById('walletInfo').style.display = 'none';
+    }
+    
+    function selectCrypto(crypto) {
+        const walletInfo = document.getElementById('walletInfo');
+        const amount = prices[selectedPlan];
+        
+        let address = '';
+        let cryptoName = '';
+        
+        if (crypto === 'BTC') {
+            address = wallets.BTC;
+            cryptoName = 'Bitcoin (BTC)';
+        } else if (crypto === 'ETH') {
+            address = wallets.ETH;
+            cryptoName = 'Ethereum (ETH)';
+        } else if (crypto === 'USDT') {
+            address = wallets.USDT_ERC20;
+            cryptoName = 'USDT (ERC-20)';
+        } else if (crypto === 'SOL') {
+            address = wallets.SOL;
+            cryptoName = 'Solana (SOL)';
+        }
+        
+        document.getElementById('cryptoType').textContent = cryptoName;
+        document.getElementById('amount').textContent = `$${amount} USD equivalent in ${crypto}`;
+        document.getElementById('walletAddress').textContent = address;
+        
+        walletInfo.style.display = 'block';
+    }
+    
+    function copyAddress() {
+        const address = document.getElementById('walletAddress').textContent;
+        navigator.clipboard.writeText(address).then(() => {
+            const btn = event.target;
+            btn.textContent = '✓ Copied!';
+            btn.style.background = '#10b981';
+            setTimeout(() => {
+                btn.textContent = 'Copy Address';
+                btn.style.background = '#10b981';
+            }, 2000);
+        });
+    }
+    
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+</script>
+```
+
+</body>
+</html>
